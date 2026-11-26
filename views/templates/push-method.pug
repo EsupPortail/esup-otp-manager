@@ -52,7 +52,7 @@ script#push-method(type='text/x-template').
             </div>
           </div>
         </div>
-        <div class="push-device-actions" v-if="user.methods.push.allow_multiple_devices">
+        <div class="push-device-actions" v-if="methods.push.allow_multiple_devices">
           <button type="button" class="waves-effect waves-light btn" @click="addPushMobile">
             <i class="material-icons left" aria-hidden="true">smartphone</i>
             {{messages.api.methods.push.add_mobile}}

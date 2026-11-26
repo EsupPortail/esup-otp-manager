@@ -120,6 +120,7 @@ const PushMethod = {
         'getAndSetUser': Function,
         'messages': Object,
         'infos': Object,
+        'methods': Object,
         'activate': Function,
         'deactivate': Function,
         'formatApiUri': Function,
