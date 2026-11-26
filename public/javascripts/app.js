@@ -129,13 +129,6 @@ const PushMethod = {
             'socket': Object,
         };
     },
-    computed: {
-        canAddPushMobile: function() {
-            const devices = this.user.methods.push?.devices || [];
-            const maxDevices = this.user.methods.push?.max_devices || 1;
-            return !this.isManager && devices.length > 0 && devices.length < maxDevices;
-        },
-    },
     watch: {
         'user.uid': {
             handler(uid, old, onCleanup) {
