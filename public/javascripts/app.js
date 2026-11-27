@@ -130,6 +130,18 @@ const PushMethod = {
             'socket': Object,
         };
     },
+    computed: {
+        // stay compatible with old API
+        devices() {
+            if (this.user.methods.push.devices) {
+                return this.user.methods.push.devices;
+            } else if (this.user.methods.push.active && !this.user.methods.push.askActivation) {
+                return [];
+            } else {
+                return [this.user.methods.push.device];
+            }
+        },
+    },
     watch: {
         'user.uid': {
             handler(uid, old, onCleanup) {
@@ -169,6 +181,9 @@ const PushMethod = {
             } catch (error) {
                 toast({ message: error.message || 'Erreur interne, veuillez réessayer plus tard.', className: 'red darken-1' });
             }
+        },
+        cancelNewDevice: function() {
+            this.user.methods.push.askNewDevice = false;
         },
         cleanupSocket: function() {
             this.socket?.disconnect?.();
@@ -767,8 +782,9 @@ const UserDashboard = {
                 onSuccess: res => {
                     const data = res.data;
                     if (data.code == "Ok") {
+                        this.user.methods.push.askActivation = !this.user.methods.push.active;
                         this.user.methods.push.active = true;
-                        this.user.methods.push.askActivation = true;
+                        this.user.methods.push.askNewDevice = true;
                         this.user.methods.push.activationCode = data.activationCode;
                         this.user.methods.push.qrCode = getImgWithAltText({ qrCodeImg: data.qrCode, qrCodeSrc: data.qrCodeSrc });
                         this.user.methods.push.deepLink = data.deepLink;
