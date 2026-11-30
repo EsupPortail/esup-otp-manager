@@ -50,6 +50,9 @@ script#push-method(type='text/x-template').
             </div>
           </div>
         </div>
+        <div v-if="!user.methods.push.askActivation" class="push-device-actions">
+          <button class="waves-effect waves-light btn col s12 grey darken-1" @click="cancelNewDevice">{{ messages.api.action.cancel }}<i class="material-icons right" aria-hidden="true">cancel</i></button>
+        </div>
       </div>
       <div v-else-if="methods.push.allow_multiple_devices" class="push-device-actions">
         <button type="button" class="waves-effect waves-light btn" @click="addPushMobile">

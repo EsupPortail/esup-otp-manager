@@ -229,6 +229,7 @@ ul.totp-registration-ways>li {
     gap: 1rem;
     justify-content: center;
     margin-bottom: 0;
+    padding-bottom: 1em;
 }
 
 .push-device-actions .btn {
