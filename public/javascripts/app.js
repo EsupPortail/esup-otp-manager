@@ -849,10 +849,6 @@ const UserDashboard = {
             if (this.confirmReset("totp"))
                 this.resetTotp();
         },
-        confirmResetPush: function() {
-            if (this.confirmReset("push"))
-                this.resetPush();
-        },
         resetBypass: function() {
             return fetchApi({
                 method: "POST",
@@ -915,10 +911,6 @@ const UserDashboard = {
                 toast({ message: err, className: 'red darken-1' });
                 throw err;
             });
-        },
-        resetPush: async function() {
-            await this.deactivate("push", true);
-            return this.askPushActivation();
         },
         hasValidTransportForRandom_codeMethod: function(method) {
             return this.user
