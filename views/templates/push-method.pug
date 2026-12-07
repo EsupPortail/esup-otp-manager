@@ -8,17 +8,19 @@ script#push-method(type='text/x-template').
           <div class="card-panel grey lighten-3">
             <div class="row valign-wrapper" style="margin-bottom: 0;">
               <div class="col s3">
-              <img src="images/icon-smartphone.svg" alt="">
+                <img src="images/icon-smartphone.svg" alt="">
               </div>
-              <p class="col s7 no-margin">
-                {{device.platform}}<br>
-                {{device.manufacturer}}<br>
-                {{device.model}}
-              </p>
-              <div class="col s2 right-align">
-                <button v-if="methods.push.allow_multiple_devices" type="button" class="waves-effect waves-light btn red darken-1" @click="deletePushDevice(device)" :title="messages.api.action.remove">
-                  <i class="material-icons" aria-hidden="true">delete</i>
-                </button>
+              <div class="col s9 no-margin">
+                <p v-html='
+                  messages.api.methods.push.device.description
+                    .replace("%PLATFORM%", device.platform)
+                    .replace("%MANUFACTURER%", device.manufacturer)
+                    .replace("%MODEL%", device.model)
+                '></p>
+                <p>
+                  <span style="margin-right: 0.5em;">{{messages.api.methods.push.device.reset}}</span>
+                  <button class="waves-effect waves-light btn" @click=deletePushDevice(device)>{{messages.api.action.reset_method}}<i class="material-icons right" aria-hidden="true">delete</i></button>
+                </p>
               </div>
             </div>
           </div>
