@@ -93,7 +93,7 @@
         "name": "Notification (Esup Auth)",
         "description": "Method for connecting via smartphone notifications with Esup Auth",
         "confirm_deactivate": "Are you sure you want to disable this method? You will no longer receive notifications asking you to authenticate. If you re-enable the method later, you'll need to follow the instructions again.",
-        "confirm_reset": "Would you like to continue? You will no longer receive notifications asking you to authenticate on your old smartphone. To set up this method on your new smartphone, you'll need to follow the instructions again.",
+        "confirm_delete": "Would you like to continue? You will no longer receive notifications asking you to authenticate on your old smartphone. To set up this method on your new smartphone, you'll need to follow the instructions again.",
         "esup_auth_download_link": "Esup Auth on <a href='%ANDROID_URL%' target='_blank'>Android</a> or <a href='%IOS_URL%' target='_blank'>IOS</a>",
         "esup_Auth_installation_instructions": "After installing the %ESUP_AUTH% app",
         "deeplink_instructions": "<strong><a href='%DEEPLINK%'>Click here</a></strong> to set up authentication using your Esup Auth app.",
@@ -109,10 +109,9 @@
           "Then click on '<span lang='fr'>Activer</span>'."
         ],
         "add_mobile": "Add a mobile device",
-        "confirm_delete": "Do you really want to remove this device?",
         "device": {
           "description": "Notifications will be displayed in the Esup Auth app on your <b style='white-space: nowrap;'>%MANUFACTURER% %MODEL%</b>.",
-          "reset": "If you switch to a new smartphone or uninstall the app, click"
+          "delete": "If you switch to a new smartphone or uninstall the app, click"
         }
       },
       "esupnfc": {

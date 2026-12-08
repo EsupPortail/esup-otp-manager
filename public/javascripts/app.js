@@ -149,11 +149,11 @@ const PushMethod = {
 
                 this.socket = io.connect({ reconnect: true, path: "/sockets", query: 'uid=' + uid });
                 this.socket.on('userPushActivate', () => {
-                    this.getAndSetUser(uid);
+                    this.refreshUserData();
                 });
 
                 this.socket.on('userPushDeactivate', () => {
-                    this.getAndSetUser(uid);
+                    this.refreshUserData();
                 });
 
                 onCleanup(() => {
@@ -172,11 +172,17 @@ const PushMethod = {
                 return;
             }
             try {
-                await fetchApi({
-                    method: 'DELETE',
-                    uri: this.formatApiUri('/push/auth/' + encodeURIComponent(device.id)),
-                });
-                await this.getAndSetUser(this.user.uid);
+                if (this.methods.push.allow_multiple_devices) {
+                    await fetchApi({
+                        method: 'DELETE',
+                        uri: this.formatApiUri('/push/auth/' + encodeURIComponent(device.id)),
+                    });
+                    await this.refreshUserData();
+                } else {
+                    await this.deactivate("push", true);
+                    await this.refreshUserData();
+                    await this.addPushMobile();
+                }
                 toast({ message: this.messages.success.update, className: 'green contrasted' });
             } catch (error) {
                 toast({ message: error.message || 'Erreur interne, veuillez réessayer plus tard.', className: 'red darken-1' });
@@ -188,7 +194,13 @@ const PushMethod = {
         cleanupSocket: function() {
             this.socket?.disconnect?.();
             delete this.socket;
-        }
+        },
+        refreshUserData() {
+            return this.getAndSetUser(this.user.uid);
+        },
+        sanitizeString(str) {
+            return new Option(str).innerHTML;
+        },
     },
     template: '#push-method'
 };
