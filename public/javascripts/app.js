@@ -120,13 +120,27 @@ const PushMethod = {
         'getAndSetUser': Function,
         'messages': Object,
         'infos': Object,
+        'methods': Object,
         'activate': Function,
         'deactivate': Function,
+        'formatApiUri': Function,
     },
     data() {
         return {
             'socket': Object,
         };
+    },
+    computed: {
+        // stay compatible with old API
+        devices() {
+            if (this.user.methods.push.devices) {
+                return this.user.methods.push.devices;
+            } else if (this.user.methods.push.active && !this.user.methods.push.askActivation) {
+                return [];
+            } else {
+                return [this.user.methods.push.device];
+            }
+        },
     },
     watch: {
         'user.uid': {
@@ -135,11 +149,11 @@ const PushMethod = {
 
                 this.socket = io.connect({ reconnect: true, path: "/sockets", query: 'uid=' + uid });
                 this.socket.on('userPushActivate', () => {
-                    this.getAndSetUser(uid);
+                    this.refreshUserData();
                 });
 
                 this.socket.on('userPushDeactivate', () => {
-                    this.getAndSetUser(uid);
+                    this.refreshUserData();
                 });
 
                 onCleanup(() => {
@@ -150,10 +164,43 @@ const PushMethod = {
         },
     },
     methods: {
+        addPushMobile: function() {
+            return this.activate('push');
+        },
+        deletePushDevice: async function(device) {
+            if (!window.confirm(this.messages.api.methods.push.confirm_delete)) {
+                return;
+            }
+            try {
+                if (this.methods.push.allow_multiple_devices) {
+                    await fetchApi({
+                        method: 'DELETE',
+                        uri: this.formatApiUri('/push/auth/' + encodeURIComponent(device.id)),
+                    });
+                    await this.refreshUserData();
+                } else {
+                    await this.deactivate("push", true);
+                    await this.refreshUserData();
+                    await this.addPushMobile();
+                }
+                toast({ message: this.messages.success.update, className: 'green contrasted' });
+            } catch (error) {
+                toast({ message: error.message || 'Erreur interne, veuillez réessayer plus tard.', className: 'red darken-1' });
+            }
+        },
+        cancelNewDevice: function() {
+            this.user.methods.push.askNewDevice = false;
+        },
         cleanupSocket: function() {
             this.socket?.disconnect?.();
             delete this.socket;
-        }
+        },
+        refreshUserData() {
+            return this.getAndSetUser(this.user.uid);
+        },
+        sanitizeString(str) {
+            return new Option(str).innerHTML;
+        },
     },
     template: '#push-method'
 };
@@ -747,8 +794,9 @@ const UserDashboard = {
                 onSuccess: res => {
                     const data = res.data;
                     if (data.code == "Ok") {
+                        this.user.methods.push.askActivation = !this.user.methods.push.active;
                         this.user.methods.push.active = true;
-                        this.user.methods.push.askActivation = true;
+                        this.user.methods.push.askNewDevice = true;
                         this.user.methods.push.activationCode = data.activationCode;
                         this.user.methods.push.qrCode = getImgWithAltText({ qrCodeImg: data.qrCode, qrCodeSrc: data.qrCodeSrc });
                         this.user.methods.push.deepLink = data.deepLink;
@@ -813,10 +861,6 @@ const UserDashboard = {
             if (this.confirmReset("totp"))
                 this.resetTotp();
         },
-        confirmResetPush: function() {
-            if (this.confirmReset("push"))
-                this.resetPush();
-        },
         resetBypass: function() {
             return fetchApi({
                 method: "POST",
@@ -879,10 +923,6 @@ const UserDashboard = {
                 toast({ message: err, className: 'red darken-1' });
                 throw err;
             });
-        },
-        resetPush: async function() {
-            await this.deactivate("push", true);
-            return this.askPushActivation();
         },
         hasValidTransportForRandom_codeMethod: function(method) {
             return this.user
