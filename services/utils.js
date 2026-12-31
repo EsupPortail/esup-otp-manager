@@ -15,7 +15,8 @@ export function getMessagesForRequest(req) {
     }
 
     return {
-        messages: properties["messages_" + lang],
+        // %APP_NAME%: cf esup.json "mobile_app"
+        messages: JSON.parse(JSON.stringify(properties["messages_" + lang]).replaceAll('%APP_NAME%', properties.esup.mobile_app.name)),
         lang: lang,
     };
 }

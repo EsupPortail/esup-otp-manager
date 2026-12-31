@@ -25,7 +25,7 @@
         "confirm_reset": "Voulez-vous continuer ? Les codes générés par votre application ne fonctionneront plus. Vous devrez re-suivre les instruction pour enregistrer le nouveau secret dans votre application.",
         "apple_passwords_app": "l’application Apple « Mots de passe »",
         "registration_instructions": {
-          "deeplink": "<strong><a href='%DEEPLINK%'>Cliquez ici</a></strong> pour enregistrer votre clé dans l’application %ESUP_AUTH% (après avoir installé l’application).",
+          "deeplink": "<strong><a href='%DEEPLINK%'>Cliquez ici</a></strong> pour enregistrer votre clé dans l’application %MOBILE_APP_LINK% (après avoir installé l’application).",
           "otpauth_uri": "<strong><a href='%URI%'>Cliquez ici</a></strong> pour enregistrer votre clé dans votre application TOTP favorite (%AUTHENTICATORS%).",
           "qrcode": "<strong>Scannez</strong> le qrcode ci-dessous pour enregistrer votre clé dans votre application TOTP favorite (%AUTHENTICATORS%)",
           "apple_otpauth_uri": "<strong><a href='%URI%'>Cliquez ici</a></strong> pour enregistrer votre clé dans votre application Apple « Mots de passe ».",
@@ -90,17 +90,17 @@
         "generation_date": "Codes générés le %DATE%"
       },
       "push": {
-        "name": "Notification (Esup Auth)",
-        "description": "Méthode permettant de se connecter via les notifications de son smartphone avec l’application Esup Auth.",
+        "name": "Notification (%APP_NAME%)",
+        "description": "Méthode permettant de se connecter via les notifications de son smartphone avec l’application %APP_NAME%.",
         "confirm_deactivate": "Voulez-vous vraiment désactiver cette méthode ? Vous ne recevrez plus de notifications pour vous authentifier. Si plus tard vous réactivez la méthode, vous devrez re-suivre les instructions.",
         "confirm_reset": "Voulez-vous continuer ? Vous ne recevrez plus de notifications pour vous authentifier sur votre ancien smartphone. Pour activer la méthode sur votre nouveau smartphone, vous devrez re-suivre les instructions.",
-        "esup_auth_download_link": "Esup Auth sur <a href='%ANDROID_URL%' target='_blank'>Android</a> ou <a href='%IOS_URL%' target='_blank'>IOS</a>",
-        "esup_Auth_installation_instructions": "Une fois l’application %ESUP_AUTH% installée,",
-        "deeplink_instructions": "<strong><a href='%DEEPLINK%'>Cliquez ici</a><strong> pour configuration l’authentification via votre application Esup Auth.",
-        "qrcode_instructions": "Scannez le qrcode ci-dessous depuis l’application Esup Auth",
+        "mobile_app_download_link": "%APP_NAME% sur <a href='%ANDROID_URL%' target='_blank'>Android</a> ou <a href='%IOS_URL%' target='_blank'>IOS</a>",
+        "mobile_app_installation_instructions": "Une fois l’application %MOBILE_APP_LINK% installée,",
+        "deeplink_instructions": "<strong><a href='%DEEPLINK%'>Cliquez ici</a><strong> pour configuration l’authentification via votre application %APP_NAME%.",
+        "qrcode_instructions": "Scannez le qrcode ci-dessous depuis l’application %APP_NAME%",
         "manual_activation_instructions": [
           "En cas de difficultés,<br />",
-          "Sur l’application Esup Auth, cliquez sur « + » puis sur « Saisie manuelle », sélectionnez « PUSH », et renseignez les informations suivantes :",
+          "Sur l’application %APP_NAME%, cliquez sur « + » puis sur « Saisie manuelle », sélectionnez « PUSH », et renseignez les informations suivantes :",
           "<ul>",
           "  <li>« Nom de compte » : %UID%</li>",
           "  <li>« Code d’activation » : %ACTIVATION_CODE%</li>",
@@ -109,7 +109,7 @@
           "Puis cliquez sur « Activer »."
         ],
         "device": {
-          "description": "Les notifications seront affichés sur l’application Esup Auth sur votre <b style='white-space: nowrap;'>%MANUFACTURER% %MODEL%</b>.",
+          "description": "Les notifications seront affichés sur l’application %APP_NAME% sur votre <b style='white-space: nowrap;'>%MANUFACTURER% %MODEL%</b>.",
           "reset": "En cas de changement de smartphone ou de désinstallation de l’application, cliquez sur"
         }
       },
@@ -129,8 +129,8 @@
     "home": {
       "description": "Vous permet d’ajouter un deuxième niveau de protection à votre compte (authentification double facteur). Ainsi, il sera impossible d’accéder à votre compte même avec votre mot de passe.",
       "methods": "Vous pouvez définir :",
-      "push": "qu’une notification / push soit envoyée sur l’application Esup Auth (Android, iOS).",
-      "totp": "qu’un code (TOTP) soit généré dans une application (Esup Auth, Authenticator, Plugin OTP...).",
+      "push": "qu’une notification / push soit envoyée sur l’application %APP_NAME% (Android, iOS).",
+      "totp": "qu’un code (TOTP) soit généré dans une application (%APP_NAME%, Authenticator, Plugin OTP...).",
       "bypass": "qu’une liste de code à usage unique soit générée aléatoirement (Codes de secours).",
       "passcode_grid": "qu’une grille de codes soit générée aléatoirement.",
       "esupnfc": "une connexion en badgeant avec votre carte d’étudiant ou professionnelle.",

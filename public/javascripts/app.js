@@ -93,7 +93,7 @@ function bufferToBase64URLString(buffer) {
     return base64String.replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
 }
 
-function getImgWithAltText({ qrCodeImg, qrCodeSrc, alt = "QR code Esup Auth" }) {
+function getImgWithAltText({ qrCodeImg, qrCodeSrc, alt = "QR code" }) {
     if (!qrCodeSrc) {
         if (qrCodeImg) {
             // extract src from img
@@ -211,12 +211,6 @@ const TotpMethod = {
         'formatApiUri': Function,
     },
     computed: {
-        EsupAuth() {
-            if (!this.infos.mobile) {
-                return this.infos.esup_auth_download_link;
-            }
-            return `<a href="${this.infos.EsupAuth[this.infos.mobile]}" target="_blank">Esup Auth</a>`;
-        },
         authentificators() {
             const authenticatorApps = [
                 { name: "Google Authenticator", android: "https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2", ios: "https://apps.apple.com/fr/app/google-authenticator/id388497605" },
@@ -226,9 +220,9 @@ const TotpMethod = {
                 { name: "Aegis Authenticator", android: "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis" },
             ];
             if(!this.infos.mobile) {
-                return `${this.infos.esup_auth_download_link}, ${authenticatorApps.map(app => app.name).join(", ")}, ...`;
+                return `${this.infos.mobile_app_download_link}, ${authenticatorApps.map(app => app.name).join(", ")}, ...`;
             }
-            authenticatorApps.unshift(this.infos.EsupAuth);
+            authenticatorApps.unshift(this.infos.mobile_app);
             return authenticatorApps
                 .map(app => ({ name: app.name, url: app[this.infos.mobile] }))
                 .filter(app => app.url)
@@ -1406,7 +1400,7 @@ Vue.createApp({
             mobile: /Android/i.test(navigator.userAgent) ? "android" :
                     /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "ios" :
                     false,
-            EsupAuth: { name: "Esup Auth", android: "https://play.google.com/store/apps/details?id=org.esupportail.esupAuth", ios: "https://apps.apple.com/fr/app/esup-auth/id1563904941" },
+            mobile_app: {}, // cf esup.json "mobile_app" (overridden by /manager/infos)
         },
         has_window_opener: Boolean(window.opener),
         may_hide_menu: true,
@@ -1414,16 +1408,13 @@ Vue.createApp({
     },
     watch: {
         messages: {
-            handler(messages) {
-                if (!this.infos.mobile) {
-                    this.infos.esup_auth_download_link = messages?.api?.methods.push.esup_auth_download_link
-                        .replace("%ANDROID_URL%", this.infos.EsupAuth.android)
-                        .replace("%IOS_URL%", this.infos.EsupAuth.ios);
-                } else {
-                    this.infos.esup_auth_download_link = `<a href="${this.infos.EsupAuth[this.infos.mobile]}" target="_blank">Esup Auth</a>`;
-                }
+            handler() {
+                this.updateMobileAppDownloadLink();
             },
             immediate: true,
+        },
+        'infos.mobile_app'() {
+            this.updateMobileAppDownloadLink();
         },
         has_active_method(val, prev) {
             // on small screens, show the menu which contains closeOtpManager button
@@ -1561,6 +1552,16 @@ Vue.createApp({
                 Object.assign(this.infos, infos.data);
             } catch (err) {
                 toast({ message: err, className: 'red darken-1' });
+            }
+        },
+        updateMobileAppDownloadLink() {
+            const app = this.infos.mobile_app;
+            if (!this.infos.mobile) {
+                this.infos.mobile_app_download_link = this.messages?.api?.methods.push.mobile_app_download_link
+                    .replace("%ANDROID_URL%", app.android)
+                    .replace("%IOS_URL%", app.ios);
+            } else {
+                this.infos.mobile_app_download_link = `<a href="${app[this.infos.mobile]}" target="_blank">${app.name}</a>`;
             }
         },
         setMethods: function (data) {
