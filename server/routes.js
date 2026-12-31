@@ -34,6 +34,7 @@ function routing() {
             name: req.session.passport.user.name,
             transport_regexes: properties.esup.transport_regexes,
             methods_not_deactivable_by_users: properties.esup.methods_not_deactivable_by_users,
+            mobile_app: properties.esup.mobile_app,
         });
     });
 

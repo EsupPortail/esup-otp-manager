@@ -6,7 +6,7 @@ script#totp-method(type='text/x-template').
           <li class="col s12 m6" style="list-style-type: revert; padding-bottom: 1em;">
             <strong>Enregistrez</strong> votre clé TOTP, pour cela vous avez <em>plusieurs possibilités</em> :
             <ul class="browser-default totp-registration-ways">
-              <li v-if="user.methods.totp.deepLink && infos.mobile" v-html="messages.api.methods.totp.registration_instructions.deeplink.replace('%DEEPLINK%', user.methods.totp.deepLink).replace('%ESUP_AUTH%', infos.esup_auth_download_link)" />
+              <li v-if="user.methods.totp.deepLink && infos.mobile" v-html="messages.api.methods.totp.registration_instructions.deeplink.replace('%DEEPLINK%', user.methods.totp.deepLink).replace('%MOBILE_APP_LINK%', infos.mobile_app_download_link)" />
               <li v-if="user.methods.totp.uri && infos.mobile" v-html="messages.api.methods.totp.registration_instructions.otpauth_uri.replace('%URI%', user.methods.totp.uri).replace('%AUTHENTICATORS%', authentificators)" />
               <li v-if="!infos.mobile || !user.methods.totp.deepLink">
                 <span v-html="messages.api.methods.totp.registration_instructions.qrcode.replace('%AUTHENTICATORS%', authentificators)" />
@@ -41,10 +41,10 @@ script#totp-method(type='text/x-template').
         </div>
       </div>
       <div role="list" lang="fr">
-        <a role="listitem" target="_blank" title="Esup Auth - Disponible sur Google Play pour Android" href="https://play.google.com/store/apps/details?id=org.esupportail.esupAuth">
+        <a role="listitem" v-if="infos.mobile_app.android" target="_blank" :title="infos.mobile_app.name + ' - Disponible sur Google Play pour Android'" :href="infos.mobile_app.android">
           <img width="150px" src="images/play-store.png" alt="Disponible sur Google Play"/>
         </a>
-        <a role="listitem" target="_blank" title="Esup Auth - Télécharger dans l'App Store pour IOS" href="https://apps.apple.com/fr/app/esup-auth/id1563904941">
+        <a role="listitem" v-if="infos.mobile_app.ios" target="_blank" :title="infos.mobile_app.name + ' - Télécharger dans l\'App Store pour IOS'" :href="infos.mobile_app.ios">
           <img width="150px" src="images/app-store.png" alt="Télécharger dans l'App Store"/>
         </a>
       </div>

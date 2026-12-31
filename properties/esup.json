@@ -29,6 +29,12 @@
     },
     "#how_to methods_not_deactivable_by_users": "Can be used for 'passcode_grid' or 'bypass'. Users will only be able to regenerate codes.",
     "methods_not_deactivable_by_users": [],
+    "#how_to mobile_app": "Mobile application used for push notifications (and suggested for TOTP). 'name' replaces %APP_NAME% in messages_*.json.",
+    "mobile_app": {
+        "name": "Esup Auth",
+        "android": "https://play.google.com/store/apps/details?id=org.esupportail.esupAuth",
+        "ios": "https://apps.apple.com/fr/app/esup-auth/id1563904941"
+    },
     "#how_to default_language": "available languages: ['en', 'fr']",
     "default_language": "en",
     "logs": {

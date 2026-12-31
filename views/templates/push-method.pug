@@ -4,7 +4,7 @@ script#push-method(type='text/x-template').
         <div class="row" style="margin-bottom: 0;">
           <div class="col s1 m2"><span class="white-text"></span></div>
           <p class="col s10 m8 center-align">
-            <p v-html="messages.api.methods.push.esup_Auth_installation_instructions.replace('%ESUP_AUTH%', infos.esup_auth_download_link)"></p>
+            <p v-html="messages.api.methods.push.mobile_app_installation_instructions.replace('%MOBILE_APP_LINK%', infos.mobile_app_download_link)"></p>
             <p v-if="user.methods.push.deepLink && infos.mobile" v-html="messages.api.methods.push.deeplink_instructions.replace('%DEEPLINK%', user.methods.push.deepLink)"/>
             <template v-else>
               <p v-html="messages.api.methods.push.qrcode_instructions"/>
@@ -54,10 +54,10 @@ script#push-method(type='text/x-template').
         </div>
       </div>
       <div role="list" lang="fr">
-        <a role="listitem" target="_blank" title="Esup Auth - Disponible sur Google Play pour Android" href="https://play.google.com/store/apps/details?id=org.esupportail.esupAuth">
+        <a role="listitem" v-if="infos.mobile_app.android" target="_blank" :title="infos.mobile_app.name + ' - Disponible sur Google Play pour Android'" :href="infos.mobile_app.android">
           <img width="150px" src="images/play-store.png" alt="Disponible sur Google Play"/>
         </a>
-        <a role="listitem" target="_blank" title="Esup Auth - Télécharger dans l'App Store pour IOS" href="https://apps.apple.com/fr/app/esup-auth/id1563904941">
+        <a role="listitem" v-if="infos.mobile_app.ios" target="_blank" :title="infos.mobile_app.name + ' - Télécharger dans l\'App Store pour IOS'" :href="infos.mobile_app.ios">
           <img width="150px" src="images/app-store.png" alt="Télécharger dans l'App Store"/>
         </a>
       </div>
